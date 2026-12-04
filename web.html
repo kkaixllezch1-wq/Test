@@ -1,0 +1,2347 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SILAKEAO TRAVEL - เที่ยวสระแก้วทำภารกิจ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --sk-green-dark: #123828;
+            --sk-green: #1b5e3f;
+            --sk-green-mid: #2c7a54;
+            --sk-green-soft: #e4f2ea;
+            --sk-yellow: #ffd60a;
+            --sk-yellow-bright: #ffe64d;
+            --sk-terracotta: #e06d2b;
+            --sk-teal: #0e7490;
+            --sk-cream: #f7f9f5;
+            --sk-black: #101b15;
+            --sk-muted: #46584e;
+            --sk-border: #bfd4c7;
+            --sticker-pattern: url('.321.jfif');
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Prompt', sans-serif;
+        }
+
+        body {
+            background:
+                radial-gradient(circle at 8% 12%, rgba(255, 214, 10, 0.14) 0%, transparent 32%),
+                radial-gradient(circle at 92% 28%, rgba(224, 109, 43, 0.11) 0%, transparent 35%),
+                radial-gradient(circle at 50% 85%, rgba(14, 116, 144, 0.1) 0%, transparent 40%),
+                var(--sk-cream);
+            color: var(--sk-black);
+            min-height: 100vh;
+            padding-bottom: 60px;
+        }
+
+        .logo-circle-img {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            overflow: hidden;
+            background-color: #0b1f16;
+            border: 2.5px solid var(--sk-green-dark);
+            box-shadow: 0 4px 12px rgba(18, 56, 40, 0.22);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-weight: 800;
+            color: var(--sk-yellow);
+        }
+
+        .logo-circle-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+        }
+
+        /* ================= 1. หน้าแรกสุด (SPLIT CARD: ซ้าย QR CODE / ขวา ข้อความแนะนำ) ================= */
+        #cover-screen {
+            min-height: 100vh;
+            position: relative;
+            background:
+                radial-gradient(circle at 18% 25%, rgba(27, 94, 63, 0.85) 0%, transparent 48%),
+                radial-gradient(circle at 85% 20%, rgba(255, 214, 10, 0.24) 0%, transparent 45%),
+                radial-gradient(circle at 75% 82%, rgba(14, 116, 144, 0.26) 0%, transparent 45%),
+                linear-gradient(155deg, #081c13 0%, #103323 52%, #184933 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 32px 20px;
+            overflow: hidden;
+        }
+
+        .onboarding-shell {
+            max-width: 920px;
+            width: 100%;
+            margin: 0 auto;
+            z-index: 2;
+        }
+
+        .onboarding-card {
+            background: #ffffff;
+            border-radius: 26px;
+            padding: 40px 44px;
+            display: grid;
+            grid-template-columns: 1fr 1.05fr;
+            gap: 38px;
+            align-items: center;
+            box-shadow: 0 24px 60px rgba(4, 16, 11, 0.42);
+            border: 2px solid rgba(255, 214, 10, 0.65);
+        }
+
+        .onboarding-left {
+            text-align: center;
+            background: linear-gradient(160deg, #f3faf6 0%, #fffbeb 100%);
+            border: 2px dashed var(--sk-green);
+            border-radius: 20px;
+            padding: 28px 22px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .onboarding-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.8rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: var(--sk-green-dark);
+            background: var(--sk-yellow);
+            border: 1.5px solid var(--sk-green-dark);
+            padding: 4px 14px;
+            border-radius: 999px;
+            margin-bottom: 16px;
+        }
+
+        .qr-frame-box {
+            width: 215px;
+            height: 215px;
+            background: #ffffff;
+            border: 3px solid var(--sk-green-dark);
+            border-radius: 18px;
+            padding: 10px;
+            box-shadow: 0 10px 24px rgba(18, 56, 40, 0.14);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 18px;
+            overflow: hidden;
+        }
+
+        .qr-frame-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+            border-radius: 10px;
+        }
+
+        .qr-placeholder-note {
+            font-size: 0.82rem;
+            color: var(--sk-muted);
+            line-height: 1.5;
+            padding: 8px;
+        }
+
+        .qr-request-title {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: var(--sk-green-dark);
+            line-height: 1.42;
+            margin-bottom: 6px;
+        }
+
+        .qr-request-sub {
+            font-size: 0.84rem;
+            color: var(--sk-muted);
+            line-height: 1.55;
+        }
+
+        .onboarding-right {
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .onboarding-brand-row {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+
+        .onboarding-brand-text h1 {
+            font-size: 1.65rem;
+            font-weight: 800;
+            color: var(--sk-green-dark);
+            line-height: 1.1;
+        }
+
+        .onboarding-brand-text span {
+            font-size: 0.82rem;
+            font-weight: 800;
+            color: var(--sk-terracotta);
+            letter-spacing: 2.5px;
+        }
+
+        .onboarding-right h2 {
+            font-size: 1.85rem;
+            font-weight: 800;
+            color: var(--sk-black);
+            line-height: 1.25;
+            margin-bottom: 12px;
+        }
+
+        .onboarding-right p {
+            font-size: 0.96rem;
+            color: var(--sk-muted);
+            line-height: 1.68;
+            margin-bottom: 24px;
+        }
+
+        .onboarding-bottom-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 18px;
+            padding: 0 8px;
+            color: rgba(255, 255, 255, 0.72);
+            font-size: 0.8rem;
+        }
+
+        .onboarding-badges {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .mini-circle-badge {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 214, 10, 0.35);
+            color: var(--sk-yellow);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .pill-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background-color: var(--sk-green-dark);
+            color: #ffffff;
+            border: 2px solid var(--sk-green-dark);
+            padding: 10px 10px 10px 24px;
+            border-radius: 999px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .pill-btn:hover {
+            transform: translateY(-2px);
+            background-color: var(--sk-green-mid);
+            border-color: var(--sk-green-mid);
+        }
+
+        .pill-btn .arrow-circle {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background-color: var(--sk-yellow);
+            color: var(--sk-green-dark);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.95rem;
+            font-weight: 800;
+        }
+
+        /* ================= 2. แอปหลัก (MAIN APP) ================= */
+        #main-app {
+            display: none;
+        }
+
+        #main-app.active {
+            display: block;
+        }
+
+        .stack-top-header {
+            background: linear-gradient(90deg, var(--sk-yellow) 0%, #ffe64d 55%, #ffb703 100%);
+            padding: 12px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            border-bottom: 2.5px solid var(--sk-green-dark);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .brand-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+        }
+
+        .brand-text h1 {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--sk-green-dark);
+            line-height: 1.1;
+        }
+
+        .brand-text span {
+            font-size: 0.72rem;
+            font-weight: 800;
+            color: var(--sk-terracotta);
+            letter-spacing: 2px;
+        }
+
+        .user-status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #ffffff;
+            padding: 5px 14px;
+            border-radius: 999px;
+            border: 2px solid var(--sk-green-dark);
+        }
+
+        .level-badge {
+            width: 26px;
+            height: 26px;
+            background: linear-gradient(135deg, var(--sk-green) 0%, var(--sk-teal) 100%);
+            color: var(--sk-yellow);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 0.85rem;
+        }
+
+        .level-text {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--sk-green-dark);
+        }
+
+        .xp-text {
+            font-size: 0.72rem;
+            color: var(--sk-muted);
+            font-weight: 600;
+        }
+
+        nav {
+            position: sticky;
+            top: 78px;
+            z-index: 95;
+            background: linear-gradient(90deg, rgba(18, 56, 40, 0.78) 0%, rgba(14, 116, 144, 0.68) 100%);
+            backdrop-filter: blur(14px) saturate(140%);
+            -webkit-backdrop-filter: blur(14px) saturate(140%);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+            box-shadow: 0 8px 24px rgba(10, 30, 21, 0.16);
+            display: flex;
+            justify-content: center;
+            padding: 12px 16px;
+        }
+
+        .segmented-nav {
+            display: inline-flex;
+            align-items: stretch;
+            background: rgba(255, 255, 255, 0.14);
+            backdrop-filter: blur(16px) saturate(150%);
+            -webkit-backdrop-filter: blur(16px) saturate(150%);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            border-radius: 999px;
+            padding: 0;
+            overflow: visible;
+            box-shadow:
+                inset 0 1px 0 rgba(255, 255, 255, 0.35),
+                0 8px 24px rgba(0, 0, 0, 0.18);
+        }
+
+        .nav-btn {
+            position: relative;
+            background: transparent;
+            border: none;
+            color: rgba(255, 255, 255, 0.92);
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            padding: 11px 24px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: color 0.2s ease, text-shadow 0.2s ease;
+            z-index: 1;
+            white-space: nowrap;
+        }
+
+        .nav-icon-svg {
+            width: 18px;
+            height: 18px;
+            display: inline-block;
+            flex-shrink: 0;
+        }
+
+        .nav-btn:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 16%;
+            bottom: 16%;
+            width: 1px;
+            background: linear-gradient(
+                180deg,
+                rgba(255, 255, 255, 0) 0%,
+                rgba(255, 255, 255, 0.35) 50%,
+                rgba(255, 255, 255, 0) 100%
+            );
+            transform: skewX(-20deg);
+            z-index: 1;
+        }
+
+        .nav-btn:hover {
+            color: var(--sk-yellow);
+            text-shadow: 0 0 10px rgba(255, 214, 10, 0.35);
+        }
+
+        .nav-btn.active {
+            color: var(--sk-yellow);
+            font-weight: 700;
+            text-shadow: 0 1px 8px rgba(0, 0, 0, 0.25);
+            z-index: 3;
+        }
+
+        .nav-btn.active::before {
+            content: '';
+            position: absolute;
+            inset: -2px -6px;
+            background: linear-gradient(
+                135deg,
+                rgba(255, 214, 10, 0.38) 0%,
+                rgba(224, 109, 43, 0.25) 100%
+            );
+            backdrop-filter: blur(18px) saturate(160%);
+            -webkit-backdrop-filter: blur(18px) saturate(160%);
+            border: 1.5px solid rgba(255, 214, 10, 0.9);
+            box-shadow:
+                inset 0 1px 0 rgba(255, 255, 255, 0.45),
+                0 0 16px rgba(255, 214, 10, 0.32);
+            transform: skewX(-20deg);
+            z-index: -1;
+        }
+
+        .nav-btn:first-child.active::before {
+            left: -2px;
+            right: -7px;
+            border-radius: 999px 6px 6px 999px;
+            transform: none;
+            clip-path: polygon(0 0, 100% 0, calc(100% - 12px) 100%, 0 100%);
+        }
+
+        .nav-btn:last-child.active::before {
+            left: -7px;
+            right: -2px;
+            border-radius: 6px 999px 999px 6px;
+            transform: none;
+            clip-path: polygon(12px 0, 100% 0, 100% 100%, 0 100%);
+        }
+
+        .nav-btn.active::after,
+        .nav-btn:has(+ .nav-btn.active)::after {
+            opacity: 0;
+        }
+
+        .container {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        .page-section {
+            display: none;
+            animation: fadeIn 0.25s ease;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ================= หน้าหลัก (จัดองค์ประกอบตามแบบ + สีเข้ากับหน้าอื่น) ================= */
+        .stack-hero-banner {
+            position: relative;
+            background:
+                radial-gradient(circle at 20% 20%, rgba(255, 214, 10, 0.14) 0%, transparent 38%),
+                radial-gradient(circle at 82% 25%, rgba(14, 116, 144, 0.28) 0%, transparent 42%),
+                linear-gradient(155deg, rgba(11, 34, 24, 0.96) 0%, rgba(18, 56, 40, 0.95) 55%, rgba(20, 74, 66, 0.94) 100%),
+                var(--sticker-pattern);
+            background-size: auto, auto, cover, 320px;
+            color: #ffffff;
+            text-align: center;
+            padding: 72px 24px 76px;
+            margin: 18px 0 0;
+            border-radius: 24px;
+            border: 1.5px solid rgba(255, 214, 10, 0.35);
+            box-shadow: 0 18px 40px rgba(10, 30, 21, 0.14);
+            overflow: hidden;
+        }
+
+        .hero-center-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 214, 10, 0.35);
+            color: var(--sk-yellow);
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.6px;
+            margin-bottom: 18px;
+        }
+
+        .stack-hero-banner h2 {
+            font-size: 2.55rem;
+            font-weight: 800;
+            line-height: 1.16;
+            max-width: 720px;
+            margin: 0 auto 14px;
+            letter-spacing: -0.4px;
+            color: #ffffff;
+        }
+
+        .stack-hero-banner h2 span {
+            color: var(--sk-yellow);
+        }
+
+        .stack-hero-banner p {
+            max-width: 560px;
+            margin: 0 auto 28px;
+            font-size: 0.96rem;
+            color: rgba(241, 248, 244, 0.84);
+            line-height: 1.65;
+            font-weight: 400;
+        }
+
+        .hero-cta-group {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .hero-primary-btn {
+            background: linear-gradient(135deg, var(--sk-terracotta) 0%, #c85519 100%);
+            color: #ffffff;
+            border: 1.5px solid rgba(255, 214, 10, 0.65);
+            padding: 11px 24px;
+            border-radius: 12px;
+            font-size: 0.94rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(224, 109, 43, 0.32);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .hero-primary-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px rgba(224, 109, 43, 0.42);
+        }
+
+        .hero-secondary-btn {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--sk-yellow);
+            border: 1.5px solid rgba(255, 214, 10, 0.45);
+            padding: 11px 22px;
+            border-radius: 12px;
+            font-size: 0.94rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s ease, transform 0.2s ease;
+        }
+
+        .hero-secondary-btn:hover {
+            background: rgba(255, 214, 10, 0.16);
+            transform: translateY(-2px);
+        }
+
+        .stack-mid-intro {
+            text-align: center;
+            padding: 46px 15px 24px;
+        }
+
+        .stack-mid-intro h3 {
+            font-size: 1.9rem;
+            font-weight: 800;
+            color: var(--sk-green-dark);
+            line-height: 1.15;
+            margin-bottom: 10px;
+        }
+
+        .stack-mid-intro p {
+            max-width: 520px;
+            margin: 0 auto;
+            font-size: 0.92rem;
+            color: var(--sk-muted);
+            line-height: 1.6;
+        }
+
+        .step-row-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.15fr;
+            gap: 32px;
+            align-items: center;
+            padding: 28px 0;
+        }
+
+        .step-tag {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 1.6px;
+            text-transform: uppercase;
+            color: var(--sk-green-dark);
+            background: linear-gradient(90deg, var(--sk-yellow) 0%, #ffb703 100%);
+            border: 1.5px solid var(--sk-green-dark);
+            padding: 3px 12px;
+            border-radius: 999px;
+            margin-bottom: 10px;
+        }
+
+        .step-copy h4 {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--sk-green-dark);
+            line-height: 1.2;
+            margin-bottom: 10px;
+        }
+
+        .step-copy p {
+            font-size: 0.94rem;
+            color: var(--sk-muted);
+            line-height: 1.65;
+            margin-bottom: 18px;
+        }
+
+        .sand-preview-frame {
+            background:
+                linear-gradient(135deg, rgba(228, 242, 234, 0.92) 0%, rgba(255, 246, 214, 0.88) 100%),
+                var(--sticker-pattern);
+            background-size: cover, 220px;
+            border: 1.5px solid var(--sk-border);
+            border-radius: 20px;
+            padding: 30px 24px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .preview-ui-card {
+            background: #ffffff;
+            border: 2px solid var(--sk-green-dark);
+            border-radius: 16px;
+            padding: 22px;
+            width: 100%;
+            max-width: 370px;
+            box-shadow: 6px 6px 0 var(--sk-terracotta);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .preview-ui-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 7px;
+            background: linear-gradient(90deg, var(--sk-green) 0%, var(--sk-yellow) 55%, var(--sk-terracotta) 100%);
+            border-bottom: 1.5px solid var(--sk-green-dark);
+        }
+
+        .preview-ui-card:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 8px 8px 0 var(--sk-yellow);
+        }
+
+        .preview-ui-card h5 {
+            font-size: 1.06rem;
+            font-weight: 800;
+            margin-top: 4px;
+            margin-bottom: 8px;
+            color: var(--sk-green-dark);
+        }
+
+        .preview-ui-card p {
+            font-size: 0.86rem;
+            color: var(--sk-muted);
+            line-height: 1.55;
+        }
+
+        .trusted-strip {
+            margin-top: 28px;
+            padding-top: 24px;
+            border-top: 1.5px solid var(--sk-border);
+        }
+
+        .trusted-strip .strip-label {
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: var(--sk-terracotta);
+            margin-bottom: 12px;
+        }
+
+        .partner-logo-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 10px;
+        }
+
+        .partner-pill {
+            background: #ffffff;
+            border: 1.5px solid var(--sk-border);
+            border-radius: 10px;
+            padding: 10px 8px;
+            text-align: center;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--sk-green-dark);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .partner-pill:hover {
+            border-color: var(--sk-green-dark);
+            background: var(--sk-yellow);
+            transform: translateY(-2px);
+        }
+
+        /* ================= หน้าแนะนำสถานที่ (3 คอลัมน์ + ฟิลเตอร์) ================= */
+        .section-header {
+            text-align: center;
+            margin: 24px 0 20px;
+            background: linear-gradient(135deg, #ffffff 0%, #f1faf4 100%);
+            padding: 20px;
+            border-radius: 16px;
+            border: 2px solid var(--sk-green);
+            box-shadow: 0 4px 12px rgba(18, 56, 40, 0.08);
+        }
+
+        .section-header h2 {
+            font-size: 1.45rem;
+            font-weight: 800;
+            color: var(--sk-green-dark);
+        }
+
+        .filter-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: space-between;
+            align-items: center;
+            background: #ffffff;
+            padding: 12px 16px;
+            border-radius: 14px;
+            border: 1.5px solid var(--sk-border);
+            margin-bottom: 20px;
+        }
+
+        .filter-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .filter-chip-btn {
+            background: var(--sk-green-soft);
+            color: var(--sk-green-dark);
+            border: 1.5px solid transparent;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 0.84rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .filter-chip-btn:hover {
+            border-color: var(--sk-green-dark);
+        }
+
+        .filter-chip-btn.active {
+            background: var(--sk-yellow);
+            color: var(--sk-green-dark);
+            border-color: var(--sk-green-dark);
+        }
+
+        .search-input-box {
+            padding: 8px 14px;
+            border: 1.5px solid var(--sk-border);
+            border-radius: 999px;
+            font-size: 0.88rem;
+            min-width: 230px;
+            outline: none;
+            color: var(--sk-black);
+        }
+
+        .search-input-box:focus {
+            border-color: var(--sk-teal);
+            box-shadow: 0 0 0 3px rgba(14, 116, 144, 0.14);
+        }
+
+        .places-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .place-card {
+            background: #ffffff;
+            border: 1.5px solid var(--sk-border);
+            border-radius: 16px;
+            padding: 12px;
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .place-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--sk-green-dark);
+            box-shadow: 0 10px 20px rgba(18, 56, 40, 0.14);
+        }
+
+        .place-number {
+            position: absolute;
+            top: 18px;
+            left: 18px;
+            width: 30px;
+            height: 30px;
+            background: var(--sk-yellow);
+            color: var(--sk-green-dark);
+            border: 2px solid var(--sk-green-dark);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 0.86rem;
+            z-index: 2;
+        }
+
+        .place-tag-badge {
+            display: inline-block;
+            align-self: flex-start;
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 2px 10px;
+            border-radius: 999px;
+            margin-bottom: 6px;
+            background: #fff3d6;
+            color: #9a3412;
+            border: 1px solid #fdba74;
+        }
+
+        .place-img-box {
+            width: 100%;
+            height: 165px;
+            background-color: var(--sk-green-soft);
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .place-img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+        }
+
+        .img-missing-note {
+            font-size: 0.78rem;
+            color: var(--sk-muted);
+            padding: 10px;
+            text-align: center;
+        }
+
+        .place-card h3 {
+            font-size: 1.06rem;
+            font-weight: 800;
+            color: var(--sk-green-dark);
+            margin-bottom: 5px;
+        }
+
+        .place-card p {
+            font-size: 0.84rem;
+            color: var(--sk-muted);
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            margin-bottom: 8px;
+        }
+
+        .place-meta-mini {
+            margin-top: auto;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--sk-teal);
+            border-top: 1px dashed var(--sk-border);
+            padding-top: 7px;
+        }
+
+        /* ================= ภารกิจ (QUESTS) ================= */
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .category-box {
+            background:
+                linear-gradient(rgba(255, 255, 255, 0.94), rgba(255, 255, 255, 0.94)),
+                var(--sticker-pattern);
+            background-size: cover, 220px;
+            border: 2px solid var(--sk-green-dark);
+            border-radius: 16px;
+            padding: 24px 16px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .category-box:hover {
+            background: var(--sk-yellow);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 16px rgba(18, 56, 40, 0.14);
+        }
+
+        .category-box.completed {
+            border-color: var(--sk-green);
+            background: var(--sk-green-soft);
+        }
+
+        .category-box h3 {
+            font-size: 1.12rem;
+            font-weight: 800;
+            color: var(--sk-green-dark);
+            margin-bottom: 6px;
+        }
+
+        .category-box p {
+            font-size: 0.94rem;
+            color: var(--sk-black);
+            font-weight: 500;
+        }
+
+        .cat-status-badge {
+            display: inline-block;
+            margin-top: 10px;
+            font-size: 0.8rem;
+            padding: 4px 14px;
+            border-radius: 999px;
+            background: #ffffff;
+            border: 1.5px solid var(--sk-green-dark);
+            color: var(--sk-green-dark);
+            font-weight: 700;
+        }
+
+        .category-box.completed .cat-status-badge {
+            background: var(--sk-green);
+            border-color: var(--sk-green);
+            color: #ffffff;
+        }
+
+        .grand-reward-box {
+            background: #ffffff;
+            border: 3px dashed var(--sk-terracotta);
+            border-radius: 16px;
+            padding: 28px 20px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .grand-reward-box h3 {
+            color: var(--sk-green-dark);
+        }
+
+        .grand-reward-box.unlocked {
+            background: linear-gradient(135deg, var(--sk-yellow) 0%, #fff04d 100%);
+            border: 3px solid var(--sk-green-dark);
+            cursor: pointer;
+        }
+
+        .back-btn {
+            background: var(--sk-green-dark);
+            color: #ffffff;
+            border: none;
+            padding: 7px 16px;
+            border-radius: 999px;
+            cursor: pointer;
+            margin: 20px 0 14px;
+            font-size: 0.88rem;
+            font-weight: 600;
+        }
+
+        .quest-card {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 4px 14px rgba(18, 56, 40, 0.06);
+            border: 1.5px solid var(--sk-border);
+            margin-top: 20px;
+        }
+
+        .quest-card h2, .quest-card h3 {
+            color: var(--sk-green-dark);
+        }
+
+        .quest-step {
+            margin-bottom: 24px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #e4ece7;
+        }
+
+        .step-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .step-title {
+            font-weight: 700;
+            font-size: 1.03rem;
+            color: var(--sk-green-dark);
+        }
+
+        .status-checkbox {
+            padding: 4px 12px;
+            border-radius: 8px;
+            font-size: 0.84rem;
+            font-weight: 600;
+            border: 1.5px solid #c5d1ca;
+            background: #f8faf9;
+            color: #5b6b62;
+        }
+
+        .status-checkbox.done {
+            border-color: var(--sk-green);
+            background: var(--sk-green-soft);
+            color: var(--sk-green-dark);
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .quiz-option-btn {
+            text-align: left;
+            padding: 12px 15px;
+            border: 1.5px solid var(--sk-border);
+            border-radius: 10px;
+            background: #ffffff;
+            cursor: pointer;
+            font-size: 0.94rem;
+            transition: all 0.2s;
+        }
+
+        .quiz-option-btn:hover {
+            background: var(--sk-green-soft);
+            border-color: var(--sk-green);
+        }
+
+        .quiz-option-btn.correct {
+            background: var(--sk-green-soft);
+            border-color: var(--sk-green);
+            color: var(--sk-green-dark);
+            font-weight: 700;
+        }
+
+        .quiz-option-btn.wrong {
+            background: #fdecec;
+            border-color: #dc3545;
+            color: #9f1239;
+        }
+
+        .photo-upload-box {
+            border: 2px dashed var(--sk-teal);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            background: #f0f9ff;
+            cursor: pointer;
+            max-width: 350px;
+            margin: 10px auto;
+        }
+
+        .photo-preview {
+            max-width: 100%;
+            max-height: 220px;
+            border-radius: 8px;
+            margin-top: 10px;
+            display: none;
+        }
+
+        .envelope-section {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .envelope-box {
+            width: 230px;
+            height: 145px;
+            margin: 0 auto 10px;
+            background: #e1e8e4;
+            border: 3px solid #96a89e;
+            border-radius: 12px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .envelope-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 112px solid transparent;
+            border-right: 112px solid transparent;
+            border-top: 76px solid #bcc9c2;
+        }
+
+        .envelope-seal {
+            width: 38px;
+            height: 38px;
+            background: #6d8075;
+            border-radius: 50%;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            margin-top: 16px;
+        }
+
+        .envelope-box.unlocked {
+            background: linear-gradient(135deg, var(--sk-yellow) 0%, #ffb703 100%);
+            border-color: var(--sk-green-dark);
+            cursor: pointer;
+            animation: pulse 1.5s infinite;
+        }
+
+        .envelope-box.unlocked::before {
+            border-top-color: #fff380;
+        }
+
+        .envelope-box.unlocked .envelope-seal {
+            background: var(--sk-green-dark);
+            color: var(--sk-yellow);
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.04); }
+            100% { transform: scale(1); }
+        }
+
+        /* ================= หน้าหลัง / สรุปการเดินทาง (END / SUMMARY PAGE) ================= */
+        .end-banner {
+            background:
+                linear-gradient(135deg, rgba(18, 56, 40, 0.95) 0%, rgba(14, 116, 144, 0.9) 100%),
+                var(--sticker-pattern);
+            background-size: cover, 280px;
+            color: #ffffff;
+            border-radius: 18px;
+            padding: 32px 22px;
+            text-align: center;
+            margin: 24px 0 20px;
+            border: 3px solid var(--sk-yellow);
+        }
+
+        .end-banner h2 {
+            font-size: 1.65rem;
+            font-weight: 800;
+            color: var(--sk-yellow);
+            margin-bottom: 6px;
+        }
+
+        .summary-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin-bottom: 22px;
+        }
+
+        .stat-box {
+            background: #ffffff;
+            border: 2px solid var(--sk-green);
+            border-radius: 14px;
+            padding: 16px;
+            text-align: center;
+        }
+
+        .stat-box strong {
+            display: block;
+            font-size: 1.4rem;
+            color: var(--sk-green-dark);
+            margin-bottom: 4px;
+        }
+
+        .saved-places-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+            margin-bottom: 10px;
+        }
+
+        .saved-place-chip {
+            background: var(--sk-green-soft);
+            color: var(--sk-green-dark);
+            border: 1.5px solid var(--sk-green);
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 0.84rem;
+            font-weight: 700;
+        }
+
+        .photo-frame-icon {
+            width: 34px;
+            height: 34px;
+            display: inline-block;
+            color: var(--sk-green-dark);
+            flex-shrink: 0;
+        }
+
+        .info-item {
+            margin-bottom: 11px;
+            font-size: 0.94rem;
+            line-height: 1.6;
+        }
+
+        /* ================= MODAL & MEMORY CARDS ================= */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(16, 27, 21, 0.68);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 15px;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: #ffffff;
+            border: 2.5px solid var(--sk-green-dark);
+            border-radius: 18px;
+            max-width: 560px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 25px;
+            position: relative;
+        }
+
+        .modal-content h2 {
+            color: var(--sk-green-dark);
+            padding-right: 36px;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            background: var(--sk-yellow);
+            color: var(--sk-green-dark);
+            border: 2px solid var(--sk-green-dark);
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .modal-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            object-position: center;
+            border-radius: 12px;
+            margin: 12px 0;
+            display: block;
+        }
+
+        .modal-action-btn {
+            margin-top: 10px;
+            background: linear-gradient(90deg, var(--sk-teal) 0%, var(--sk-green) 100%);
+            color: #ffffff;
+            border: none;
+            padding: 9px 18px;
+            border-radius: 999px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .memory-card {
+            background: #ffffff;
+            padding: 14px 14px 20px;
+            border: 2px solid var(--sk-green);
+            box-shadow: 0 6px 16px rgba(18, 56, 40, 0.12);
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .memory-card img {
+            width: 100%;
+            height: 170px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+
+        .album-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 14px;
+            margin-top: 14px;
+        }
+
+        @media (max-width: 900px) {
+            .onboarding-card {
+                grid-template-columns: 1fr;
+                padding: 32px 26px;
+                gap: 26px;
+            }
+            .places-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .partner-logo-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            .step-row-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 720px) {
+            nav {
+                top: 0;
+            }
+            .segmented-nav {
+                flex-wrap: wrap;
+                border-radius: 20px;
+                justify-content: center;
+                padding: 5px;
+                gap: 4px;
+            }
+            .nav-btn {
+                padding: 8px 14px;
+                font-size: 0.84rem;
+            }
+            .nav-btn::after {
+                display: none;
+            }
+            .nav-btn.active::before,
+            .nav-btn:first-child.active::before,
+            .nav-btn:last-child.active::before {
+                inset: 0;
+                border-radius: 999px;
+                transform: none;
+                clip-path: none;
+            }
+        }
+
+        @media (max-width: 600px) {
+            #cover-screen {
+                padding: 20px 14px;
+            }
+            .onboarding-card {
+                padding: 24px 18px;
+                border-radius: 20px;
+            }
+            .qr-frame-box {
+                width: 185px;
+                height: 185px;
+            }
+            .onboarding-right h2 {
+                font-size: 1.45rem;
+            }
+            .places-grid, .categories-grid, .summary-stats, .partner-logo-grid {
+                grid-template-columns: 1fr;
+            }
+            .stack-hero-banner {
+                padding: 48px 18px 52px;
+            }
+            .stack-hero-banner h2 {
+                font-size: 1.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ================= 1. หน้าแรกสุด (ซ้าย: QR Code / ขวา: ข้อความแนะนำ) ================= -->
+    <section id="cover-screen">
+        <div class="onboarding-shell">
+            <div class="onboarding-card">
+                <div class="onboarding-left">
+                    <div class="onboarding-eyebrow">
+                        <span>📱</span>
+                        <span>SILAKEAO TRAVEL</span>
+                    </div>
+
+                    <div class="qr-frame-box">
+                        <img
+                            src="Screenshot 2026-12-01 163322.png"
+                            alt="QR Code แบบสอบถามโครงงาน"
+                            onload="this.nextElementSibling.style.display='none';"
+                            onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+                        >
+                        <div class="qr-placeholder-note" style="display:none;">
+                            <strong>วางไฟล์รูป QR Code</strong><br>
+                            ชื่อไฟล์ <code>Screenshot 2026-12-01 163322.png</code><br>
+                            ไว้ในโฟลเดอร์เดียวกับเว็บ
+                        </div>
+                    </div>
+
+                    <h2 class="qr-request-title">
+                        "รบกวนทำเพื่อนำไปเก็บเป็นสถิติของโครงงาน"
+                    </h2>
+                    <p class="qr-request-sub">
+                        สแกน QR Code ด้านบนเพื่อทำแบบสอบถามสถิติของโครงงาน
+                    </p>
+                </div>
+
+                <div class="onboarding-right">
+                    <div class="onboarding-brand-row">
+                        <div class="logo-circle-img">
+                            <img src="54282048.jpeg" alt="Gemini AI">
+                        </div>
+                        <div class="onboarding-brand-text">
+                            <h1>SILAKEAO</h1>
+                            <span>TRAVEL</span>
+                        </div>
+                    </div>
+
+                    <h2>ออกสำรวจเมืองสระแก้ว และพิชิตภารกิจ</h2>
+                    <p>
+                        คู่มือท่องเที่ยวเชิงผจญภัยของจังหวัดสระแก้ว รวมสถานที่ไฮไลต์ ข้อมูลการเดินทาง และภารกิจตามคำขวัญให้สะสม XP พร้อมการ์ดความทรงจำ
+                    </p>
+                    <button class="pill-btn" onclick="enterMainApp()">
+                        <span>เข้าสู่หน้าหลัก</span>
+                        <span class="arrow-circle">→</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="onboarding-bottom-bar">
+                <div class="onboarding-badges">
+                    <span class="mini-circle-badge">SK</span>
+                    <span>โครงงานเว็บไซต์ส่งเสริมการท่องเที่ยวจังหวัดสระแก้ว</span>
+                </div>
+                <div>ขอบคุณที่ร่วมตอบแบบสอบถามและทดลองใช้งานเว็บไซต์</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 2. ระบบเว็บหลัก ================= -->
+    <div id="main-app">
+        <header class="stack-top-header">
+            <div class="brand-left" onclick="switchTab('home')">
+                <div class="logo-circle-img">
+                    <img src="54282048.jpeg" alt="Gemini AI">
+                </div>
+                <div class="brand-text">
+                    <h1>SILAKEAO</h1>
+                    <span>TRAVEL</span>
+                </div>
+            </div>
+
+            <div class="user-status">
+                <div class="level-badge" id="user-level-num">1</div>
+                <div>
+                    <div class="level-text" id="user-level-title">มือสมัครเล่น</div>
+                    <div class="xp-text" id="user-xp-text">0 / 1000 XP</div>
+                </div>
+            </div>
+        </header>
+
+        <nav>
+            <div class="segmented-nav">
+                <button class="nav-btn active" onclick="switchTab('home')">
+                    <svg class="nav-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M4 10.5L12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19v-8.5z"></path>
+                        <path d="M9.5 20.5v-5.5a2.5 2.5 0 0 1 5 0v5.5"></path>
+                    </svg>
+                    <span>หน้าหลัก</span>
+                </button>
+                <button class="nav-btn" onclick="switchTab('places')">
+                    <svg class="nav-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 2.5c-4.4 0-7.5 3.1-7.5 7.2 0 5.3 7.5 11.8 7.5 11.8s7.5-6.5 7.5-11.8c0-4.1-3.1-7.2-7.5-7.2z"></path>
+                        <circle cx="12" cy="9.8" r="3.4"></circle>
+                        <circle cx="12" cy="9.8" r="1.1"></circle>
+                    </svg>
+                    <span>แนะนำสถานที่</span>
+                </button>
+                <button class="nav-btn" onclick="switchTab('quests')">
+                    <svg class="nav-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="3.5" y="5" width="17" height="14" rx="4.2"></rect>
+                        <path d="M4.5 6.5l6.2 5.4a2 2 0 0 0 2.6 0l6.2-5.4"></path>
+                    </svg>
+                    <span>ภารกิจ</span>
+                </button>
+                <button class="nav-btn" onclick="switchTab('howto')">
+                    <span>⚙</span> วิธีการใช้
+                </button>
+                <button class="nav-btn" onclick="switchTab('end')">
+                    <span>🏆</span> หน้าหลัง / สรุป
+                </button>
+            </div>
+        </nav>
+
+        <div class="container">
+
+            <!-- หน้าหลัก (จัดองค์ประกอบตามแบบ + สีเข้ากับหน้าอื่น) -->
+            <section id="page-home" class="page-section active">
+                <div class="stack-hero-banner">
+                    <div class="hero-center-pill">
+                        <span>✦</span>
+                        <span>SILAKEAO TRAVEL GUIDE</span>
+                    </div>
+                    <h2>เที่ยวสระแก้วแบบไม่จำเจ<br><span>ลุยภารกิจครบทุกคำขวัญ</span></h2>
+                    <p>
+                        สำรวจแหล่งท่องเที่ยวสำคัญของจังหวัดสระแก้ว ทำภารกิจสุ่มสถานที่ ตอบคำถาม ถ่ายรูปเช็กอิน และสะสม XP จนถึงระดับมือโปร
+                    </p>
+                    <div class="hero-cta-group">
+                        <button class="hero-primary-btn" onclick="switchTab('places')">ดูสถานที่ท่องเที่ยว</button>
+                        <button class="hero-secondary-btn" onclick="switchTab('quests')">เริ่มทำภารกิจ →</button>
+                    </div>
+                </div>
+
+                <div class="stack-mid-intro">
+                    <h3>เลือกเส้นทางง่ายๆ ได้ในไม่กี่คลิก</h3>
+                    <p>
+                        ดูข้อมูลสถานที่ก่อนออกเดินทาง หรือเข้าสู่โหมดภารกิจเพื่อสะสมคะแนน XP และการ์ดความทรงจำได้ทันที
+                    </p>
+                </div>
+
+                <div class="step-row-grid">
+                    <div class="step-copy">
+                        <span class="step-tag">STEP 1</span>
+                        <h4>สำรวจสถานที่แนะนำ</h4>
+                        <p>
+                            ดูแหล่งท่องเที่ยวเด่นทั้ง 6 แห่งของจังหวัดสระแก้ว พร้อมข้อมูลเชิงลึก เวลาเปิด-ปิด ช่วงเวลาแนะนำ เคล็ดลับถ่ายรูป และค่าใช้จ่าย
+                        </p>
+                        <button class="pill-btn" onclick="switchTab('places')">
+                            <span>ไปหน้าแนะนำสถานที่</span>
+                            <span class="arrow-circle">→</span>
+                        </button>
+                    </div>
+                    <div class="sand-preview-frame">
+                        <div class="preview-ui-card">
+                            <h5>ละลุ • ปราสาทสด๊กก๊อกธม • ปางสีดา</h5>
+                            <p>ค้นหาและกรองตามสายเที่ยวได้ พร้อมปุ่มบันทึกสถานที่ลงลิสต์ทริปส่วนตัวเพื่อสรุปก่อนออกเดินทาง</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step-row-grid">
+                    <div class="step-copy">
+                        <span class="step-tag">STEP 2</span>
+                        <h4>ทำภารกิจรับ XP และการ์ด</h4>
+                        <p>
+                            เลือกหมวดคำขวัญ 4 หมวด ระบบสุ่มสถานที่ให้ตอบคำถามและถ่ายรูป ครบแล้วเปิดซองรับ 1,000 XP พร้อมการ์ดความทรงจำ
+                        </p>
+                        <button class="pill-btn" onclick="switchTab('quests')">
+                            <span>ไปหน้าภารกิจ</span>
+                            <span class="arrow-circle">→</span>
+                        </button>
+                    </div>
+                    <div class="sand-preview-frame">
+                        <div class="preview-ui-card">
+                            <h5>สะสมเลเวล 1 ถึงเลเวล 4</h5>
+                            <p>เก็บการ์ดความทรงจำครบทั้ง 4 หมวด เพื่อเปิดสมุดรวมความทรงจำและสรุปทริปได้ที่หน้าหลัง</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="trusted-strip">
+                    <div class="strip-label">ไฮไลต์สถานที่ท่องเที่ยวจังหวัดสระแก้ว (กดเพื่อดูข้อมูล)</div>
+                    <div class="partner-logo-grid">
+                        <div class="partner-pill" onclick="openPlaceModal(1)">ละลุ (LALU)</div>
+                        <div class="partner-pill" onclick="openPlaceModal(2)">ปราสาทสด๊กก๊อกธม</div>
+                        <div class="partner-pill" onclick="openPlaceModal(3)">อุทยานฯ ปางสีดา</div>
+                        <div class="partner-pill" onclick="openPlaceModal(4)">ตลาดโรงเกลือ</div>
+                        <div class="partner-pill" onclick="openPlaceModal(5)">วัดถ้ำเขาฉกรรจ์</div>
+                        <div class="partner-pill" onclick="openPlaceModal(6)">จุดชมวิวผาแดง</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- หน้าแนะนำสถานที่ (3 คอลัมน์) -->
+            <section id="page-places" class="page-section">
+                <div class="section-header">
+                    <h2>สถานที่ท่องเที่ยวจังหวัดสระแก้ว</h2>
+                    <p style="font-size: 0.9rem; color: var(--sk-muted);">กดที่การ์ดสถานที่เพื่อดูรายละเอียดเชิงลึก เคล็ดลับการเที่ยว และบันทึกลงทริป</p>
+                </div>
+
+                <div class="filter-toolbar">
+                    <div class="filter-chips">
+                        <button class="filter-chip-btn active" onclick="setPlaceCategoryFilter('all', this)">ทั้งหมด (6)</button>
+                        <button class="filter-chip-btn" onclick="setPlaceCategoryFilter('nature', this)">ธรรมชาติ & วิว</button>
+                        <button class="filter-chip-btn" onclick="setPlaceCategoryFilter('culture', this)">ประวัติศาสตร์ & วัด</button>
+                        <button class="filter-chip-btn" onclick="setPlaceCategoryFilter('shopping', this)">ย่านการค้า</button>
+                    </div>
+                    <input type="text" id="place-search-input" class="search-input-box" placeholder="ค้นหาชื่อสถานที่หรืออำเภอ..." oninput="renderPlaces()">
+                </div>
+
+                <div class="places-grid" id="places-container"></div>
+                <div style="text-align:center; margin-top:24px;">
+                    <button class="pill-btn" onclick="switchTab('quests')">
+                        <span>ไปทำภารกิจต่อ</span>
+                        <span class="arrow-circle">→</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- หน้าเลือกหมวดภารกิจ -->
+            <section id="page-quests" class="page-section">
+                <div class="section-header">
+                    <h2>ภารกิจตามคำขวัญจังหวัดสระแก้ว</h2>
+                    <p style="font-size: 0.9rem; color: var(--sk-muted);">เลือกหมวดหมู่เพื่อสุ่มสถานที่ ทำภารกิจรับ 1,000 XP และการ์ดความทรงจำ</p>
+                </div>
+
+                <div class="categories-grid" id="categories-container"></div>
+
+                <div class="grand-reward-box" id="grand-reward-box" onclick="openAlbumModal()">
+                    <h3 id="grand-reward-title">🔒 ทำภารกิจให้ครบทั้ง 4 หมวด</h3>
+                    <p id="grand-reward-desc">ปลดล็อกสมุดบันทึกความทรงจำฉบับสมบูรณ์ และก้าวสู่ "นักท่องเที่ยวมือโปร"</p>
+                    <div style="margin-top: 10px; font-weight: 800; color: var(--sk-green-dark);" id="quest-progress-text">ความคืบหน้า: 0 / 4 หมวด</div>
+                </div>
+
+                <div style="text-align:center; margin-top:22px;">
+                    <button class="pill-btn" onclick="switchTab('end')">
+                        <span>ไปหน้าหลัง / สรุปทริป</span>
+                        <span class="arrow-circle">→</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- หน้าทำภารกิจ -->
+            <section id="page-quest-play" class="page-section">
+                <button class="back-btn" onclick="switchTab('quests')">← กลับไปหน้าเลือกหมวด</button>
+
+                <div class="quest-card" style="margin-top:0;">
+                    <h2 id="active-cat-title" style="margin-bottom: 5px;">หมวด : ...</h2>
+                    <p id="active-place-name" style="color: var(--sk-muted); margin-bottom: 20px; font-weight: 500;">สถานที่สุ่มได้ : ...</p>
+
+                    <div class="quest-step">
+                        <div class="step-header">
+                            <div class="step-title" id="q1-question">ภารกิจที่ 1 : สถานที่นี้มีจุดเด่นอย่างไร?</div>
+                            <div class="status-checkbox" id="q1-status">☐ ยังไม่ทำ</div>
+                        </div>
+                        <div class="quiz-options" id="q1-options"></div>
+                    </div>
+
+                    <div class="quest-step" style="border-bottom: none;">
+                        <div class="step-header">
+                            <div class="step-title" id="q2-instruction">ภารกิจที่ 2 : ถ่ายรูปที่สถานที่...</div>
+                            <div class="status-checkbox" id="q2-status">☐ ยังไม่ทำ</div>
+                        </div>
+
+                        <div class="photo-upload-box" onclick="document.getElementById('photo-input').click()">
+                            <p id="upload-prompt">📷 กดเพื่อถ่ายรูป หรือเลือกรูปภาพสถานที่</p>
+                            <input type="file" id="photo-input" accept="image/*" capture="environment" style="display: none;" onchange="handlePhotoUpload(event)">
+                            <img id="photo-preview" class="photo-preview" alt="รูปถ่ายสถานที่">
+                        </div>
+                    </div>
+
+                    <div class="envelope-section">
+                        <div class="envelope-box" id="reward-envelope" onclick="claimQuestReward()">
+                            <div class="envelope-seal">🔒</div>
+                        </div>
+                        <p id="envelope-status-text" style="font-weight: 600; color: #5b6b62;">ยังไม่ปลดล็อก (ทำภารกิจด้านบนให้ครบ 2 ข้อ)</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- หน้าวิธีการใช้ -->
+            <section id="page-howto" class="page-section">
+                <div class="quest-card">
+                    <h2 style="margin-bottom: 15px;">📖 วิธีการใช้งานและระบบเลเวล</h2>
+
+                    <div class="info-item">
+                        <strong>1. สแกน QR Code และเข้าสู่หน้าหลัก:</strong> สแกน QR Code ฝั่งซ้ายเพื่อทำแบบสอบถามสถิติโครงงาน และกดปุ่มเข้าสู่หน้าหลักฝั่งขวาเพื่อเริ่มใช้งาน
+                    </div>
+                    <div class="info-item">
+                        <strong>2. แนะนำสถานที่ท่องเที่ยว:</strong> กรองหมวดหมู่หรือค้นหาสถานที่สำคัญของจังหวัดสระแก้ว กดที่การ์ดเพื่อดูรายละเอียดเชิงลึกและบันทึกลงทริปส่วนตัว
+                    </div>
+                    <div class="info-item">
+                        <strong>3. ระบบภารกิจ 4 หมวด:</strong> ตอบคำถาม + อัปโหลดรูปภาพ เพื่อปลดล็อกซองรางวัลรับ <strong>1,000 XP</strong> และการ์ดความทรงจำ
+                    </div>
+                    <div class="info-item">
+                        <strong>4. หน้าหลัง / สรุปทริป:</strong> สรุปเลเวล คะแนน XP และสถานที่ที่บันทึกไว้ในทริป
+                    </div>
+
+                    <div style="margin-top: 22px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+                        <button class="pill-btn" onclick="switchTab('quests')">
+                            <span>เริ่มทำภารกิจ</span>
+                            <span class="arrow-circle">→</span>
+                        </button>
+                        <button onclick="resetAllData()" style="background: #ffffff; color: var(--sk-green-dark); border: 2px solid var(--sk-green-dark); padding: 10px 18px; border-radius: 999px; cursor: pointer; font-weight: 700;">รีเซ็ตข้อมูลทั้งหมด</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= 3. หน้าหลัง / สรุปการเดินทาง (END PAGE) ================= -->
+            <section id="page-end" class="page-section">
+                <div class="end-banner">
+                    <h2>ขอบคุณที่ร่วมเดินทางกับ SILAKEAO TRAVEL</h2>
+                    <p>หน้าสรุปความคืบหน้าและสถานที่ในทริปของคุณ</p>
+                </div>
+
+                <div class="summary-stats">
+                    <div class="stat-box">
+                        <strong id="end-level-label">เลเวล 1</strong>
+                        <span>ระดับนักท่องเที่ยว</span>
+                    </div>
+                    <div class="stat-box">
+                        <strong id="end-xp-label">0 XP</strong>
+                        <span>คะแนนสะสมทั้งหมด</span>
+                    </div>
+                    <div class="stat-box">
+                        <strong id="end-quests-label">0 / 4</strong>
+                        <span>ภารกิจที่สำเร็จ</span>
+                    </div>
+                </div>
+
+                <div class="quest-card" style="margin-top:0;">
+                    <div style="display:flex; align-items:center; gap:10px; margin-bottom: 6px;">
+                        <svg class="photo-frame-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="3" y="3" width="18" height="18" rx="4.5"></rect>
+                            <circle cx="15.5" cy="8.5" r="2.2" fill="currentColor" stroke="none"></circle>
+                            <path d="M4.5 18.5l6.5-6.5 8 8"></path>
+                        </svg>
+                        <h3 style="margin-bottom: 0;">สถานที่ที่บันทึกไว้ในทริป</h3>
+                    </div>
+                    <div id="saved-places-container" class="saved-places-list"></div>
+                </div>
+            </section>
+
+        </div>
+    </div>
+
+    <!-- MODAL -->
+    <div class="modal-overlay" id="main-modal">
+        <div class="modal-content" id="modal-body"></div>
+    </div>
+
+    <script>
+        const placesData = [
+            {
+                id: 1,
+                category: "nature",
+                categoryLabel: "ธรรมชาติ & วิว",
+                name: "ละลุ (LALU)",
+                image: "image_6d2645.jpg",
+                hours: "06.00 - 18.00 น.",
+                bestTime: "เช้าตรู่ (06.00-08.30 น.) หรือเย็น (16.00-18.00 น.) แดดไม่แรง",
+                what: "ปรากฏการณ์ทางธรรมชาติที่เกิดจากน้ำฝนกัดเซาะและยุบตัวของดิน จนกลายเป็นแท่งดินรูปทรงแปลกตาคล้ายกำแพงเมืองหรือหน้าผาจำลอง",
+                where: "บ้านเนินขาม และบ้านคลองยาง ต.ทัพราช อ.ตาพระยา จ.สระแก้ว",
+                activities: "นั่งรถอีแต๊กของชาวบ้านชมวิวพระอาทิตย์ขึ้น/ตก ถ่ายรูปกับเสาดินรูปทรงต่างๆ",
+                photoTip: "ใช้เลนส์มุมกว้างเก็บเสาดินให้เห็นเส้นขอบฟ้า และเตรียมหมวก/ร่มเพราะพื้นที่โล่งแจ้ง",
+                cost: "ค่าเข้าชมฟรี / ค่ารถอีแต๊กนำเที่ยวเหมาคันประมาณ 200 บาท (นั่งได้ 6-8 คน)"
+            },
+            {
+                id: 2,
+                category: "culture",
+                categoryLabel: "ประวัติศาสตร์ & วัด",
+                name: "ปราสาทสด๊กก๊อกธม",
+                image: "สะดอก.jpg",
+                hours: "08.00 - 17.00 น.",
+                bestTime: "ช่วงเช้าหรือบ่ายแก่ แสงลอดแนวเสาและตัวปราสาทสวยงาม",
+                what: "โบราณสถานขอมที่ใหญ่และสมบูรณ์ที่สุดในภาคตะวันออก สร้างขึ้นในพุทธศตวรรษที่ 15 เพื่อประดิษฐานศิวลึงค์",
+                where: "บ้านหนองเสม็ด ต.โคกสูง อ.โคกสูง จ.สระแก้ว",
+                activities: "เดินชมสถาปัตยกรรมปราสาทหินทราย ศึกษาศิลาจารึกหลักสำคัญ ถ่ายภาพแนวประวัติศาสตร์",
+                photoTip: "ถ่ายจากแนวทางเดินหินศิลาแลงที่มีเสานางเรียงขนาบสองข้างให้เห็นมิติความลึก",
+                cost: "ชาวไทย 20 บาท / ชาวต่างชาติ 100 บาท"
+            },
+            {
+                id: 3,
+                category: "nature",
+                categoryLabel: "ธรรมชาติ & วิว",
+                name: "อุทยานแห่งชาติปางสีดา",
+                image: "Pang_Sida_National_Park_Sa_Kaew_Thailand.jpg",
+                hours: "06.00 - 18.00 น. (จุดชมวิว/น้ำตกตามระเบียบอุทยานฯ)",
+                bestTime: "พฤษภาคม - กรกฎาคม ช่วงดูผีเสื้อ และฤดูฝน-ต้นหนาวสำหรับน้ำตก",
+                what: "ผืนป่ามรดกโลกดงพญาเย็น-เขาใหญ่ แหล่งต้นน้ำและเป็นจุดชมผีเสื้อหลากสายพันธุ์ที่โด่งดังที่สุดแห่งหนึ่งของไทย",
+                where: "ต.ท่าแยก อ.เมืองสระแก้ว จ.สระแก้ว",
+                activities: "ชมเทศกาลดูผีเสื้อ (ช่วง พ.ค.-ก.ค.), เล่นน้ำตกปางสีดา, กางเต็นท์พักแรม, ชมวิวผาเดียวดาย",
+                photoTip: "สวมเสื้อสีสดใสหรือสีสว่างเพื่อล่อผีเสื้อเข้ามาใกล้ และไม่ใช้แฟลชหรือสัมผัสตัวผีเสื้อ",
+                cost: "ค่าเข้าอุทยานฯ ผู้ใหญ่ 40 บาท เด็ก 20 บาท / ค่ารถยนต์ 30 บาท"
+            },
+            {
+                id: 4,
+                category: "shopping",
+                categoryLabel: "ย่านการค้า",
+                name: "ตลาดโรงเกลือ (ตลาดอินโดจีน)",
+                image: "61dbfbc88a5c438aadab2af460a3946d.jpg",
+                hours: "06.00 - 18.00 น.",
+                bestTime: "ช่วงเช้าถึงบ่ายต้นๆ เดินสบายและร้านค้าเปิดครบหลายโซน",
+                what: "ตลาดการค้าชายแดนไทย-กัมพูชาที่ใหญ่ที่สุดในภาคตะวันออก แหล่งรวมสินค้ามือหนึ่งและมือสองราคาส่ง",
+                where: "บ้านคลองลึก ต.ป่าไร่ อ.อรัญประเทศ จ.สระแก้ว",
+                activities: "ช้อปปิ้งเสื้อผ้า รองเท้า กระเป๋า สินค้าพื้นเมือง เช่ารถกอล์ฟขับเที่ยวรอบตลาด ชิมอาหารเวียดนาม-กัมพูชา",
+                photoTip: "พกกระเป๋าเป้หรือกระเป๋าผ้าแบบสะพายคล่องตัว และเก็บของมีค่าให้มิดชิดในย่านคนพลุกพล่าน",
+                cost: "เข้าฟรี / ค่าเช่ารถกอล์ฟประมาณ 200-300 บาท/ชั่วโมง"
+            },
+            {
+                id: 5,
+                category: "culture",
+                categoryLabel: "ประวัติศาสตร์ & วัด",
+                name: "วัดถ้ำเขาฉกรรจ์",
+                image: "20171109a87ff679a2f3e71d9181a67b7542122c114846.jpg",
+                hours: "07.00 - 18.30 น.",
+                bestTime: "ช่วงเย็นประมาณ 17.00 - 18.00 น. ชมฝูงค้างคาวบินออกจากถ้ำ",
+                what: "ภูเขาหินปูน 3 ลูกเรียงต่อกัน มีถ้ำทะลุและบันได 300 ขั้นขึ้นสู่ยอดเขาเพื่อชมวิวเมืองสระแก้ว 360 องศา",
+                where: "ต.เขาฉกรรจ์ อ.เขาฉกรรจ์ จ.สระแก้ว",
+                activities: "เดินขึ้นบันได 300 ขั้นไหว้พระ ชมฝูงค้างคาวนับล้านตัวบินออกจากถ้ำช่วงเย็น ถ่ายรูปกับทุ่งดอกไม้ด้านล่าง",
+                photoTip: "เตรียมรองเท้าที่ยึดเกาะดีสำหรับขึ้นบันได และตั้งค่าชัตเตอร์ต่อเนื่องเมื่อถ่ายฝูงค้างคาว",
+                cost: "เข้าชมฟรี (ทำบุญตามศรัทธา)"
+            },
+            {
+                id: 6,
+                category: "nature",
+                categoryLabel: "ธรรมชาติ & วิว",
+                name: "จุดชมวิวผาแดง",
+                image: "lzmt8kltilUy1ZEHp86-o.jpg",
+                hours: "05.30 - 17.30 น.",
+                bestTime: "ยามเช้าตรู่ ชมทะเลหมอกและแสงแรก",
+                what: "หน้าผาหินสีแดงสูงชันที่มองเห็นทัศนียภาพของเทือกเขาบรรทัดและผืนป่าฝั่งกัมพูชา",
+                where: "ต.ทัพราช อ.ตาพระยา จ.สระแก้ว",
+                activities: "ชมทะเลหมอกยามเช้า เดินป่าศึกษาธรรมชาติ",
+                photoTip: "ยืนห่างจากขอบหน้าผาในจุดที่ปลอดภัย และใช้แสงโทนอุ่นยามเช้าเน้นสีหน้าผาหินแดง",
+                cost: "เข้าชมฟรี (ควรติดต่อเจ้าหน้าที่นำทาง)"
+            }
+        ];
+
+        const mottoCategories = [
+            {
+                id: 1,
+                title: "หมวด 1",
+                motto: "ชายแดนเบื้องบูรพา",
+                places: [
+                    {
+                        name: "จุดผ่านแดนถาวรบ้านคลองลึก",
+                        question: "จุดผ่านแดนถาวรบ้านคลองลึก มีจุดเด่นสำคัญอย่างไร?",
+                        options: [
+                            "1.) เป็นประตูการค้าและการท่องเที่ยวหลักที่เชื่อมต่อกับเมืองปอยเปต ประเทศกัมพูชา",
+                            "2.) เป็นยอดเขาที่สูงที่สุดในจังหวัดสระแก้ว",
+                            "3.) เป็นแหล่งขุดค้นพบฟอสซิลไดโนเสาร์แห่งแรกของภาคตะวันออก"
+                        ],
+                        answerIndex: 0
+                    }
+                ]
+            },
+            {
+                id: 2,
+                title: "หมวด 2",
+                motto: "ป่างามน้ำตกสวย",
+                places: [
+                    {
+                        name: "อุทยานแห่งชาติปางสีดา",
+                        question: "อุทยานแห่งชาติปางสีดา มีจุดเด่นขึ้นชื่อระดับประเทศในเรื่องใด?",
+                        options: [
+                            "1.) เป็นแหล่งชมผีเสื้อหลากสายพันธุ์นับแสนตัว และมีน้ำตกปางสีดาที่สวยงาม",
+                            "2.) เป็นแหล่งผลิตไวน์องุ่นที่ใหญ่ที่สุด",
+                            "3.) เป็นพิพิธภัณฑ์สัตว์น้ำเค็ม"
+                        ],
+                        answerIndex: 0
+                    }
+                ]
+            },
+            {
+                id: 3,
+                title: "หมวด 3",
+                motto: "มากด้วยรอยอารยธรรมโบราณ",
+                places: [
+                    {
+                        name: "ปราสาทสด๊กก๊อกธม",
+                        question: "ปราสาทสด๊กก๊อกธม มีจุดเด่นทางประวัติศาสตร์อย่างไร?",
+                        options: [
+                            "1.) เป็นปราสาทขอมที่ใหญ่และสมบูรณ์ที่สุดในภาคตะวันออก และพบศิลาจารึกสำคัญ",
+                            "2.) สร้างด้วยไม้สักทองทั้งหลัง",
+                            "3.) เป็นพระราชวังฤดูร้อนสมัยรัชกาลที่ 5"
+                        ],
+                        answerIndex: 0
+                    }
+                ]
+            },
+            {
+                id: 4,
+                title: "หมวด 4",
+                motto: "ย่านการค้าไทย-กัมพูชา",
+                places: [
+                    {
+                        name: "ตลาดโรงเกลือ",
+                        question: "ตลาดโรงเกลือ มีจุดเด่นอย่างไร?",
+                        options: [
+                            "1.) เป็นฟาร์มโคนมขนาดใหญ่",
+                            "2.) เป็นตลาดการค้าชายแดนขนาดใหญ่ แหล่งรวมสินค้ามือหนึ่งและมือสองราคาถูก",
+                            "3.) เป็นหมู่บ้านอนุรักษ์การทอผ้าไหมยกทอง"
+                        ],
+                        answerIndex: 1
+                    }
+                ]
+            }
+        ];
+
+        let activeCategoryFilter = "all";
+
+        let userState = JSON.parse(localStorage.getItem('silakaeo_stack_state')) || {
+            xp: 0,
+            completedCategories: [],
+            memoryCards: [],
+            savedPlaceIds: []
+        };
+
+        if (!Array.isArray(userState.savedPlaceIds)) {
+            userState.savedPlaceIds = [];
+        }
+
+        let currentQuest = {
+            categoryId: null,
+            categoryMotto: "",
+            placeData: null,
+            q1Done: false,
+            q2Done: false,
+            photoBase64: null
+        };
+
+        window.onload = function() {
+            updateUserStatusUI();
+            renderPlaces();
+            renderCategories();
+            renderEndSummary();
+        };
+
+        function enterMainApp() {
+            document.getElementById('cover-screen').style.display = 'none';
+            document.getElementById('main-app').classList.add('active');
+            switchTab('home');
+        }
+
+        function saveState() {
+            localStorage.setItem('silakaeo_stack_state', JSON.stringify(userState));
+            updateUserStatusUI();
+            renderEndSummary();
+        }
+
+        function getLevelInfo(xp) {
+            if (xp >= 3000) return { level: 4, title: "นักท่องเที่ยวมือโปร", next: "MAX" };
+            if (xp >= 2000) return { level: 3, title: "นักท่องเที่ยวมืออาชีพ", next: 3000 };
+            if (xp >= 1000) return { level: 2, title: "นักท่องเที่ยวมือใหม่", next: 2000 };
+            return { level: 1, title: "มือสมัครเล่น", next: 1000 };
+        }
+
+        function updateUserStatusUI() {
+            const info = getLevelInfo(userState.xp);
+            document.getElementById('user-level-num').innerText = info.level;
+            document.getElementById('user-level-title').innerText = info.title;
+            document.getElementById('user-xp-text').innerText =
+                info.next === "MAX" ? `${userState.xp} XP (MAX)` : `${userState.xp} / ${info.next} XP`;
+        }
+
+        function switchTab(tabName) {
+            const tabs = ['home', 'places', 'quests', 'howto', 'end', 'quest-play'];
+            tabs.forEach(t => {
+                const el = document.getElementById(`page-${t}`);
+                if (el) el.classList.remove('active');
+            });
+
+            const activeEl = document.getElementById(`page-${tabName}`);
+            if (activeEl) activeEl.classList.add('active');
+
+            const navMap = { home: 0, places: 1, quests: 2, 'quest-play': 2, howto: 3, end: 4 };
+            const navButtons = document.querySelectorAll('.nav-btn');
+            navButtons.forEach((btn, idx) => {
+                btn.classList.toggle('active', idx === navMap[tabName]);
+            });
+
+            if (tabName === 'quests') renderCategories();
+            if (tabName === 'end') renderEndSummary();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function setPlaceCategoryFilter(cat, btnEl) {
+            activeCategoryFilter = cat;
+            document.querySelectorAll('.filter-chip-btn').forEach(b => b.classList.remove('active'));
+            if (btnEl) btnEl.classList.add('active');
+            renderPlaces();
+        }
+
+        function renderPlaces() {
+            const container = document.getElementById('places-container');
+            const query = (document.getElementById('place-search-input')?.value || "").trim().toLowerCase();
+
+            const filtered = placesData.filter(place => {
+                const matchCat = activeCategoryFilter === "all" || place.category === activeCategoryFilter;
+                const matchText = !query ||
+                    place.name.toLowerCase().includes(query) ||
+                    place.where.toLowerCase().includes(query) ||
+                    place.what.toLowerCase().includes(query);
+                return matchCat && matchText;
+            });
+
+            if (!filtered.length) {
+                container.innerHTML = `<p style="grid-column: 1 / -1; text-align:center; color:var(--sk-muted); padding:24px;">ไม่พบสถานที่ที่ตรงกับคำค้นหาหรือหมวดที่เลือกครับ</p>`;
+                return;
+            }
+
+            container.innerHTML = filtered.map(place => {
+                const originalIndex = placesData.findIndex(p => p.id === place.id) + 1;
+                return `
+                    <div class="place-card" onclick="openPlaceModal(${place.id})">
+                        <div class="place-number">${originalIndex}</div>
+                        <div class="place-img-box">
+                            <img src="${place.image}" alt="${place.name}" onload="this.nextElementSibling.style.display='none';" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                            <span class="img-missing-note" style="display:none;">วางไฟล์รูป <strong>${place.image}</strong> ไว้ข้างไฟล์ HTML เพื่อแสดงรูปจริง</span>
+                        </div>
+                        <span class="place-tag-badge">${place.categoryLabel}</span>
+                        <h3>${place.name}</h3>
+                        <p>${place.what}</p>
+                        <div class="place-meta-mini">🕒 ${place.hours}</div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function toggleSavePlace(placeId) {
+            const idx = userState.savedPlaceIds.indexOf(placeId);
+            if (idx === -1) {
+                userState.savedPlaceIds.push(placeId);
+            } else {
+                userState.savedPlaceIds.splice(idx, 1);
+            }
+            saveState();
+            openPlaceModal(placeId);
+        }
+
+        function openPlaceModal(placeId) {
+            const place = placesData.find(p => p.id === placeId);
+            if (!place) return;
+            const isSaved = userState.savedPlaceIds.includes(place.id);
+
+            document.getElementById('modal-body').innerHTML = `
+                <button class="close-modal" onclick="closeModal()">✕</button>
+                <span class="place-tag-badge">${place.categoryLabel}</span>
+                <h2>${place.name}</h2>
+                <img src="${place.image}" class="modal-img" alt="${place.name}" onerror="this.style.display='none';">
+                <div class="info-item"><strong>📌 คืออะไร:</strong> ${place.what}</div>
+                <div class="info-item"><strong>📍 อยู่ที่ไหน:</strong> ${place.where}</div>
+                <div class="info-item"><strong>🕒 เวลาเปิด-ปิด:</strong> ${place.hours}</div>
+                <div class="info-item"><strong>🌤️ ช่วงเวลาแนะนำ:</strong> ${place.bestTime}</div>
+                <div class="info-item"><strong>🎯 กิจกรรม:</strong> ${place.activities}</div>
+                <div class="info-item"><strong>📷 เคล็ดลับถ่ายรูป:</strong> ${place.photoTip}</div>
+                <div class="info-item"><strong>💰 ค่าใช้จ่าย:</strong> ${place.cost}</div>
+                <button class="modal-action-btn" onclick="toggleSavePlace(${place.id})">
+                    ${isSaved ? '✓ บันทึกอยู่ในทริปแล้ว (กดเพื่อนำออก)' : '+ บันทึกลงทริปของฉัน'}
+                </button>
+            `;
+            document.getElementById('main-modal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('main-modal').classList.remove('active');
+        }
+
+        function renderCategories() {
+            const container = document.getElementById('categories-container');
+            container.innerHTML = mottoCategories.map(cat => {
+                const isDone = userState.completedCategories.includes(cat.id);
+                return `
+                    <div class="category-box ${isDone ? 'completed' : ''}" onclick="startCategoryQuest(${cat.id})">
+                        <h3>${cat.title}</h3>
+                        <p>"${cat.motto}"</p>
+                        <div class="cat-status-badge">${isDone ? '✓ สำเร็จแล้ว (ดูการ์ดความทรงจำ)' : 'คลิกเพื่อเริ่มภารกิจ'}</div>
+                    </div>
+                `;
+            }).join('');
+
+            const doneCount = userState.completedCategories.length;
+            const grandBox = document.getElementById('grand-reward-box');
+            document.getElementById('quest-progress-text').innerText = `ความคืบหน้า: ${doneCount} / 4 หมวด`;
+
+            if (doneCount >= 4) {
+                grandBox.classList.add('unlocked');
+                document.getElementById('grand-reward-title').innerText = "🎉 ปลดล็อกรางวัลใหญ่! คลิกเพื่อเปิดสมุดความทรงจำ";
+                document.getElementById('grand-reward-desc').innerText = "ทำภารกิจครบทั้ง 4 หมวดแล้ว";
+            } else {
+                grandBox.classList.remove('unlocked');
+                document.getElementById('grand-reward-title').innerText = "🔒 ทำภารกิจให้ครบทั้ง 4 หมวด";
+                document.getElementById('grand-reward-desc').innerText = "ทำภารกิจให้ครบทุกหมวดเพื่อปลดล็อกสมุดรวมการ์ด";
+            }
+        }
+
+        function startCategoryQuest(categoryId) {
+            if (userState.completedCategories.includes(categoryId)) {
+                const savedCard = userState.memoryCards.find(c => c.categoryId === categoryId);
+                if (savedCard) showMemoryCardModal(savedCard, false);
+                return;
+            }
+
+            const category = mottoCategories.find(c => c.id === categoryId);
+            const randomPlace = category.places[Math.floor(Math.random() * category.places.length)];
+
+            currentQuest = {
+                categoryId: category.id,
+                categoryMotto: category.motto,
+                placeData: randomPlace,
+                q1Done: false,
+                q2Done: false,
+                photoBase64: null
+            };
+
+            document.getElementById('active-cat-title').innerText = `${category.title} : "${category.motto}"`;
+            document.getElementById('active-place-name').innerText = `🎲 สถานที่ที่สุ่มได้ : ${randomPlace.name}`;
+            document.getElementById('q1-question').innerText = `ภารกิจที่ 1 : ${randomPlace.question}`;
+
+            const q1Status = document.getElementById('q1-status');
+            q1Status.innerText = "☐ ยังไม่ทำ";
+            q1Status.classList.remove('done');
+
+            document.getElementById('q1-options').innerHTML = randomPlace.options.map((opt, idx) => `
+                <button class="quiz-option-btn" onclick="checkQuizAnswer(${idx}, this)">${opt}</button>
+            `).join('');
+
+            document.getElementById('q2-instruction').innerText = `ภารกิจที่ 2 : ถ่ายรูปที่ "${randomPlace.name}"`;
+            const q2Status = document.getElementById('q2-status');
+            q2Status.innerText = "☐ ยังไม่ทำ";
+            q2Status.classList.remove('done');
+
+            document.getElementById('photo-input').value = "";
+            document.getElementById('photo-preview').style.display = "none";
+            document.getElementById('upload-prompt').innerText = "📷 กดเพื่อถ่ายรูป หรือเลือกรูปภาพสถานที่";
+
+            updateEnvelopeUI();
+            switchTab('quest-play');
+        }
+
+        function checkQuizAnswer(selectedIndex, btnElement) {
+            if (currentQuest.q1Done) return;
+            if (selectedIndex === currentQuest.placeData.answerIndex) {
+                btnElement.classList.add('correct');
+                currentQuest.q1Done = true;
+                const q1Status = document.getElementById('q1-status');
+                q1Status.innerText = "☑ สำเร็จแล้ว";
+                q1Status.classList.add('done');
+                updateEnvelopeUI();
+            } else {
+                btnElement.classList.add('wrong');
+                setTimeout(() => btnElement.classList.remove('wrong'), 700);
+            }
+        }
+
+        function handlePhotoUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                currentQuest.photoBase64 = e.target.result;
+                currentQuest.q2Done = true;
+
+                const preview = document.getElementById('photo-preview');
+                preview.src = e.target.result;
+                preview.style.display = "block";
+                document.getElementById('upload-prompt').innerText = "✅ อัปโหลดรูปเรียบร้อย (กดเพื่อเปลี่ยนรูป)";
+
+                const q2Status = document.getElementById('q2-status');
+                q2Status.innerText = "☑ สำเร็จแล้ว";
+                q2Status.classList.add('done');
+                updateEnvelopeUI();
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function updateEnvelopeUI() {
+            const envelope = document.getElementById('reward-envelope');
+            const statusText = document.getElementById('envelope-status-text');
+            const seal = envelope.querySelector('.envelope-seal');
+
+            if (currentQuest.q1Done && currentQuest.q2Done) {
+                envelope.classList.add('unlocked');
+                seal.innerText = "✉️";
+                statusText.innerText = "🎉 ปลดล็อกแล้ว! คลิกที่ซองจดหมายเพื่อรับ 1,000 XP";
+                statusText.style.color = "#123828";
+            } else {
+                envelope.classList.remove('unlocked');
+                seal.innerText = "🔒";
+                statusText.innerText = "ยังไม่ปลดล็อก (ทำภารกิจด้านบนให้ครบ 2 ข้อ)";
+                statusText.style.color = "#5b6b62";
+            }
+        }
+
+        function claimQuestReward() {
+            if (!currentQuest.q1Done || !currentQuest.q2Done) {
+                alert("กรุณาทำภารกิจที่ 1 และ ภารกิจที่ 2 ให้ครบก่อนเปิดซองครับ");
+                return;
+            }
+
+            const today = new Date().toLocaleDateString('th-TH', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+
+            const newCard = {
+                categoryId: currentQuest.categoryId,
+                placeName: currentQuest.placeData.name,
+                photoBase64: currentQuest.photoBase64,
+                date: today
+            };
+
+            userState.xp += 1000;
+            userState.completedCategories.push(currentQuest.categoryId);
+            userState.memoryCards.push(newCard);
+            saveState();
+
+            showMemoryCardModal(newCard, true);
+        }
+
+        function showMemoryCardModal(card, isNewReward) {
+            document.getElementById('modal-body').innerHTML = `
+                <button class="close-modal" onclick="closeMemoryAndGoBack()">✕</button>
+                <div style="text-align: center;">
+                    <h2>${isNewReward ? '🎉 ภารกิจสำเร็จ! +1,000 XP' : '📸 การ์ดบันทึกความทรงจำ'}</h2>
+                    <div class="memory-card" style="max-width:320px; margin:14px auto;">
+                        <img src="${card.photoBase64}" alt="${card.placeName}">
+                        <h4 style="color:var(--sk-green-dark);">📍 ${card.placeName}</h4>
+                        <p style="font-size:0.85rem; color:#5b6b62;">วันที่บันทึก: ${card.date}</p>
+                    </div>
+                    <button class="pill-btn" onclick="closeMemoryAndGoBack()">
+                        <span>กลับไปหน้าภารกิจ</span>
+                        <span class="arrow-circle">→</span>
+                    </button>
+                </div>
+            `;
+            document.getElementById('main-modal').classList.add('active');
+        }
+
+        function closeMemoryAndGoBack() {
+            closeModal();
+            switchTab('quests');
+        }
+
+        function openAlbumModal() {
+            if (userState.completedCategories.length < 4) {
+                alert(`คุณทำภารกิจไปแล้ว ${userState.completedCategories.length}/4 หมวดครับ`);
+                return;
+            }
+            const cardsHTML = userState.memoryCards.map(card => `
+                <div class="memory-card">
+                    <img src="${card.photoBase64}" alt="${card.placeName}">
+                    <h4 style="color:var(--sk-green-dark);">${card.placeName}</h4>
+                    <p style="font-size:0.78rem; color:#5b6b62;">${card.date}</p>
+                </div>
+            `).join('');
+
+            document.getElementById('modal-body').innerHTML = `
+                <button class="close-modal" onclick="closeModal()">✕</button>
+                <div style="text-align:center;">
+                    <h2>🏆 สมุดรวมการ์ดความทรงจำ</h2>
+                    <div class="album-grid">${cardsHTML}</div>
+                </div>
+            `;
+            document.getElementById('main-modal').classList.add('active');
+        }
+
+        function renderEndSummary() {
+            const info = getLevelInfo(userState.xp);
+            document.getElementById('end-level-label').innerText = `เลเวล ${info.level} (${info.title})`;
+            document.getElementById('end-xp-label').innerText = `${userState.xp} XP`;
+            document.getElementById('end-quests-label').innerText = `${userState.completedCategories.length} / 4`;
+
+            const savedContainer = document.getElementById('saved-places-container');
+            const savedNames = userState.savedPlaceIds
+                .map(id => placesData.find(p => p.id === id)?.name)
+                .filter(Boolean);
+
+            if (!savedNames.length) {
+                savedContainer.innerHTML = `<p style="color:var(--sk-muted); font-size:0.88rem;">ยังไม่ได้กดบันทึกสถานที่ลงทริป สามารถไปที่หน้า "แนะนำสถานที่" แล้วกดบันทึกลงทริปได้เลยครับ</p>`;
+            } else {
+                savedContainer.innerHTML = savedNames.map(name => `<span class="saved-place-chip">📍 ${name}</span>`).join('');
+            }
+        }
+
+        function resetAllData() {
+            if (confirm("ต้องการล้างข้อมูล XP และภารกิจทั้งหมดเพื่อเริ่มเล่นใหม่ใช่ไหม?")) {
+                localStorage.removeItem('silakaeo_stack_state');
+                location.reload();
+            }
+        }
+    </script>
+</body>
+</html>
